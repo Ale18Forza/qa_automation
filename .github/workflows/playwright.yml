@@ -21,8 +21,12 @@ jobs:
       EXC_EMAIL: ${{ secrets.EXC_EMAIL }}
       EXC_PASS: ${{ secrets.EXC_PASS }}
       EXC_STATION: ${{ secrets.EXC_STATION }}
-      PI_EMAIL: ${{ secrets.PI_EMAIL }}
-      PI_PASS: ${{ secrets.PI_PASS }}
+      PI_EMAIL_GT: ${{ secrets.PI_EMAIL_GT }}
+      PI_PASS_GT: ${{ secrets.PI_PASS_GT }}
+      PI_EMAIL_HN: ${{ secrets.PI_EMAIL_HN }}
+      PI_PASS_HN: ${{ secrets.PI_PASS_HN }}
+      PI_EMAIL_SV: ${{ secrets.PI_EMAIL_SV }}
+      PI_PASS_SV: ${{ secrets.PI_PASS_SV }}
       COURIER_PHONE: ${{ secrets.COURIER_PHONE }}
       PORTAL_BASE_URL_GT: ${{ secrets.PORTAL_BASE_URL_GT }}
       PORTAL_BASE_URL_HN: ${{ secrets.PORTAL_BASE_URL_HN }}
