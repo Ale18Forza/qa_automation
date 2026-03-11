@@ -13,8 +13,8 @@ setup('authenticate portal-individual', async ({ page, region }) => {
 
     await flow.login({
         countryName: region.cfg.name,
-        email: ENV.PI_EMAIL,
-        pass: ENV.PI_PASS,
+        email: region.cfg.credentials.piEmail,
+        pass: region.cfg.credentials.piPass,
         loginPath: region.cfg.paths.individualLoginPath,
     });
 

@@ -29,8 +29,12 @@ export const ENV = {
     EXC_PASS: req('EXC_PASS'),
     EXC_STATION: req('EXC_STATION'),
 
-    PI_EMAIL: req('PI_EMAIL'),
-    PI_PASS: req('PI_PASS'),
+    PI_EMAIL_GT: req('PI_EMAIL_GT'),
+    PI_EMAIL_HN: req('PI_EMAIL_HN'),
+    PI_EMAIL_SV: req('PI_EMAIL_SV'),
+    PI_PASS_GT: req('PI_PASS_GT'),
+    PI_PASS_HN: req('PI_PASS_HN'),
+    PI_PASS_SV: req('PI_PASS_SV'),
 
     COURIER_PHONE: req('COURIER_PHONE'),
 

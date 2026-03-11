@@ -31,7 +31,7 @@ test.describe('AUTH-LOGIN | Flujos Completos (Smoke)', () => {
         // TC-AUTH-LOGIN-003
         await loginPage.selectCountryIfPresent(region.cfg.name);
 
-        await loginPage.login(ENV.PI_EMAIL, ENV.PI_PASS);
+        await loginPage.login(region.cfg.credentials.piEmail, region.cfg.credentials.piPass);
 
         await loginPage.assertLoggedIn();
     });

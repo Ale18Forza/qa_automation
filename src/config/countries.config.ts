@@ -1,3 +1,5 @@
+import { ENV } from './env';
+
 export type Country = 'GT' | 'HN' | 'SV';
 
 export interface PortalPaths {
@@ -9,10 +11,16 @@ export interface AppBaseUrls {
     courierBaseUrl: string;
 }
 
+export interface PortalCredentials {
+    piEmail: string;
+    piPass: string;
+}
+
 export interface CountryConfig {
     name: string;
     paths: PortalPaths;
     urls: AppBaseUrls;
+    credentials: PortalCredentials;
 }
 
 const COMMON_PATHS: PortalPaths = {
@@ -26,7 +34,7 @@ const COMMON_BASE_URLS: AppBaseUrls = {
 };
 
 export const countries = {
-    GT: { name: 'Guatemala', paths: COMMON_PATHS, urls: COMMON_BASE_URLS },
-    HN: { name: 'Honduras', paths: COMMON_PATHS, urls: COMMON_BASE_URLS },
-    SV: { name: 'El Salvador', paths: COMMON_PATHS, urls: COMMON_BASE_URLS },
+    GT: { name: 'Guatemala', paths: COMMON_PATHS, urls: COMMON_BASE_URLS, credentials: { piEmail: ENV.PI_EMAIL_GT, piPass: ENV.PI_PASS_GT } },
+    HN: { name: 'Honduras', paths: COMMON_PATHS, urls: COMMON_BASE_URLS, credentials: { piEmail: ENV.PI_EMAIL_HN, piPass: ENV.PI_PASS_HN } },
+    SV: { name: 'El Salvador', paths: COMMON_PATHS, urls: COMMON_BASE_URLS, credentials: { piEmail: ENV.PI_EMAIL_SV, piPass: ENV.PI_PASS_SV } },
 } as const satisfies Record<Country, CountryConfig>;
