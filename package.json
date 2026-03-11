@@ -12,6 +12,8 @@
     "test:courier": "playwright test --project=courier",
     "test:login-allure": "npx playwright test --project=auth-portal-individual-GT --project=auth-portal-individual-HN --project=auth-portal-individual-SV && npm run allure:generate && npm run allure:open",
     "test:login-essentials-allure": "npx playwright test tests/portal-individual/auth/auth-login.core.spec.ts tests/portal-individual/auth/auth-login.smoke.spec.ts && npm run allure:generate && npm run allure:open",
+    "test:ci-login": "npx playwright test --project=auth-portal-individual-GT --project=auth-portal-individual-HN --project=auth-portal-individual-SV",
+    "test:ci-login-essentials": "npx playwright test tests/portal-individual/auth/auth-login.core.spec.ts tests/portal-individual/auth/auth-login.smoke.spec.ts",
     "report": "playwright show-report",
     "allure:generate": "allure generate allure-results --clean",
     "allure:open": "allure open allure-report"

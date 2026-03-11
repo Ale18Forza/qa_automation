@@ -42,11 +42,22 @@ jobs:
       run: npx playwright install --with-deps
       
     - name: Run Playwright tests
-      run: npm run test:login-allure
+      run: npm run test:ci-login-essentials
+    
+    - name: Setup Java (Requiere Allure)
+      uses: actions/setup-java@v3
+      if: always()
+      with:
+        distribution: 'temurin'
+        java-version: '17'
+
+    - name: Generate Allure Report
+      run: npm run allure:generate
+      if: always()
       
     - name: Upload Playwright Report
       uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
+      if: always()
       with:
         name: playwright-report
         path: playwright-report/
@@ -54,7 +65,7 @@ jobs:
 
     - name: Upload Allure Report
       uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
+      if: always()
       with:
         name: allure-report
         path: allure-report/
