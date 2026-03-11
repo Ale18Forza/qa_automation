@@ -1,0 +1,59 @@
+name: Playwright Tests
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    
+    env:
+      DB_SERVER: ${{ secrets.DB_SERVER }}
+      DB_DATABASE: ${{ secrets.DB_DATABASE }}
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      EXC_EMAIL: ${{ secrets.EXC_EMAIL }}
+      EXC_PASS: ${{ secrets.EXC_PASS }}
+      EXC_STATION: ${{ secrets.EXC_STATION }}
+      PI_EMAIL: ${{ secrets.PI_EMAIL }}
+      PI_PASS: ${{ secrets.PI_PASS }}
+      COURIER_PHONE: ${{ secrets.COURIER_PHONE }}
+      PORTAL_BASE_URL_GT: ${{ secrets.PORTAL_BASE_URL_GT }}
+      PORTAL_BASE_URL_HN: ${{ secrets.PORTAL_BASE_URL_HN }}
+      PORTAL_BASE_URL_SV: ${{ secrets.PORTAL_BASE_URL_SV }}
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - uses: actions/setup-node@v4
+      with:
+        node-version: lts/*
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Install Playwright Browsers
+      run: npx playwright install --with-deps
+      
+    - name: Run Playwright tests
+      run: npm run test:login-allure
+      
+    - name: Upload Playwright Report
+      uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 7
+
+    - name: Upload Allure Report
+      uses: actions/upload-artifact@v4
+      if: ${{ !cancelled() }}
+      with:
+        name: allure-report
+        path: allure-report/
+        retention-days: 7

@@ -1,0 +1,36 @@
+{
+  "name": "forza",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:exc": "playwright test --project=portal-exc",
+    "test:pi": "playwright test --project=portal-individual",
+    "test:courier": "playwright test --project=courier",
+    "test:login-allure": "npx playwright test --project=auth-portal-individual-GT --project=auth-portal-individual-HN --project=auth-portal-individual-SV && npm run allure:generate && npm run allure:open",
+    "test:login-essentials-allure": "npx playwright test tests/portal-individual/auth/auth-login.core.spec.ts tests/portal-individual/auth/auth-login.smoke.spec.ts && npm run allure:generate && npm run allure:open",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@faker-js/faker": "^10.3.0",
+    "@playwright/test": "^1.58.2",
+    "@types/mssql": "^9.1.9",
+    "@types/node": "^25.3.0",
+    "allure-commandline": "^2.37.0",
+    "allure-playwright": "^3.6.0",
+    "typedoc": "^0.28.17"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "mssql": "^12.2.0"
+  }
+}
