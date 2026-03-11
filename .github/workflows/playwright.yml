@@ -16,6 +16,8 @@ jobs:
       DB_DATABASE: ${{ secrets.DB_DATABASE }}
       DB_USER: ${{ secrets.DB_USER }}
       DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      DB_PORT: ${{ secrets.DB_PORT }}
+      DB_ENCRYPT: ${{ secrets.DB_ENCRYPT }}
       EXC_EMAIL: ${{ secrets.EXC_EMAIL }}
       EXC_PASS: ${{ secrets.EXC_PASS }}
       EXC_STATION: ${{ secrets.EXC_STATION }}
